@@ -11,7 +11,7 @@ In a nutshell, `kube-opex-analytics` or literally *Kubernetes Opex Analytics* is
 ## Multi-cluster analytics
 `kube-opex-analytics` tracks the usage for a single instance of Kubernetes. For a centralized multi-Kubernetes usage analytics, you may have to consider our [Krossboard project](https://krossboard.app/).
 
-![](screenshots/kube-opex-analytics-overview.png)
+![](https://github.com/rchakode/kube-opex-analytics/blob/master/screenshots/kube-opex-analytics-overview.png)
 
 # Table of Contents
 - [Overview](#overview)
@@ -68,22 +68,22 @@ Before diving to concepts and technical details in the next sections, the below 
 
 ## Last Week Hourly Resource Usage Trends
 
-![](./screenshots/sample-one-week-hourly-usage.png)
+![](https://github.com/rchakode/kube-opex-analytics/blob/master/screenshots/sample-one-week-hourly-usage.png)
 
 ## Two-weeks Daily CPU and Memory Usage
 
-![](./screenshots/sample-two-weeks-daily-usage.png)
+![](https://github.com/rchakode/kube-opex-analytics/blob/master/screenshots/sample-two-weeks-daily-usage.png)
 
 ## One-year Monthly CPU and Memory Usage
 
-![](./screenshots/sample-one-year-monthly-usage.png)
+![](https://github.com/rchakode/kube-opex-analytics/blob/master/screenshots/sample-one-year-monthly-usage.png)
 
 ## Nodes' Occupation by Pods
-![](./screenshots/sample-last-nodes-occupation-by-pods.png)
+![](https://github.com/rchakode/kube-opex-analytics/blob/master/screenshots/sample-last-nodes-occupation-by-pods.png)
 
 ## Grafana Dashboard
 This is a screenshot of our [official one](https://grafana.com/dashboards/10282) backed by the `kube-opex-analytics`'s built-in Prometheus Exporter.
-![](./screenshots/kube-opex-analytics-grafana.png)
+![](https://github.com/rchakode/kube-opex-analytics/blob/master/screenshots/kube-opex-analytics-grafana.png)
 
 # Getting Started
 
@@ -153,9 +153,9 @@ For instance, if you're running Docker on your local machine the interface will 
  > You typically need to wait almost an hour to have all charts filled. This is a normal operations of `kube-opex-analytics` which is an hourly-based analytics tool.
 
 ## Deployment on a Kubernetes cluster
-There is a [Helm chart](./helm/) to ease the deployment on Kubernetes using either `Helm` or `kubectl`.
+There is a [Helm chart](https://github.com/rchakode/kube-opex-analytics/blob/master/helm/) to ease the deployment on Kubernetes using either `Helm` or `kubectl`.
 
-First review the [values.yaml](./helm/kube-opex-analytics/values.yaml) file to customize the configuration options according to your specific environment. 
+First review the [values.yaml](https://github.com/rchakode/kube-opex-analytics/blob/master/helm/kube-opex-analytics/values.yaml) file to customize the configuration options according to your specific environment. 
 
 In particular, you may need to customize the default settings used for the persistent data volume, the Prometheus Operator and its ServiceMonitor, the security context, and many others.
 
@@ -197,7 +197,7 @@ The exportation steps are the following:
 * Go to the chart that you want to export dataset.
 * Click on the `tricolon` icon near the chart title, then select the desired export format.
  
-  ![](./screenshots/export-menu.png)
+  ![](https://github.com/rchakode/kube-opex-analytics/blob/master/screenshots/export-menu.png)
 
 * You're done, the last step shall download the result file instantly.
 
@@ -222,7 +222,7 @@ scrape_configs:
       - targets: ['kube-opex-analytics:5483']
 ```
 
-> When the option `prometheusOperator` is enabled during the deployment (see Helm [values.yaml](./helm/kube-opex-analytics/values.yaml) file), you have nothing to do as the scraping should be automatically configured by the deployed `Prometheus ServiceMonitor`.
+> When the option `prometheusOperator` is enabled during the deployment (see Helm [values.yaml](https://github.com/rchakode/kube-opex-analytics/blob/master/helm/kube-opex-analytics/values.yaml) file), you have nothing to do as the scraping should be automatically configured by the deployed `Prometheus ServiceMonitor`.
 
 
 ## Grafana Dashboards
@@ -238,14 +238,14 @@ The dashboard currently provides the following reports:
 
 > You should notice those reports are less rich compared against the ones enabled by the built-in `kube-opex-analytics` dashboard. In particular, the daily and the monthly usage for the different namespaces are not stacked, neither than there are not analytics for past days and months. These limitations are inherent to how Grafana handles timeseries and bar charts.
 
-![](./screenshots/kube-opex-analytics-grafana.png)
+![](https://github.com/rchakode/kube-opex-analytics/blob/master/screenshots/kube-opex-analytics-grafana.png)
 
 # Multi-cluster integration (Google GKE, Amazon EKS, Microsoft AKS)
 Thanks to a partnership with the [2Alchemists SAS](https://krossboard.app/aboutus/) company, this feature is now implemented by the [Krossboard](https://krossboard.app/) application.
 
 In a nutshell, Krossboard is a software stack that implements a centralized and converged cross-cluster usage analytics approach atop of managed Kubernetes platforms. It currently supports Amazon EKS, Microsoft AKS and Google GKE. [Learn more details](https://krossboard.app/docs/analytics-reports-and-data-export/) at the Krossboard's web site.
 
-  ![](./screenshots/krossboard-current-usage-overview.png)
+  ![](https://github.com/rchakode/kube-opex-analytics/blob/master/screenshots/krossboard-current-usage-overview.png)
 
 # License & Copyrights
 `kube-opex-analytics` (code and documentation) is licensed under the terms of Apache License 2.0. Read the `LICENSE` file for more details on the license terms.
