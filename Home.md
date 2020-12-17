@@ -89,23 +89,14 @@ This is a screenshot of our [official one](https://grafana.com/dashboards/10282)
 ## Kubernetes API Access
 `kube-opex-analytics` needs read-only access to the following Kubernetes APIs.
 
-* /apis/metrics.k8s.io/v1beta1
 * /api/v1
+* /apis/metrics.k8s.io/v1beta1 (provided by [Kubernetes Metrics Server](https://github.com/kubernetes-sigs/metrics-server), which shall be installed on the cluster if it's not yet the case).
 
-You need to provide the base URL of the Kubernetes API when starting the program (see example below).
+You need to provide the base URL of the Kubernetes API when starting the program.
+ * For a typically deployment inside the Kubernetes cluster, you have to provide the local cluster API endpoint at (i.e. `https://kubernetes.default`).
+ * Otherwise, if you're planning an installation outside the Kubernetes cluster you can provide either, the URL to the Kubernetes API (e.g. https://1.2.3.4:6443), or a proxied API (the command `kubectl proxy` shall open a proxied access to the Kubernetes API with the following endpoint by default `http://127.0.0.1:8001`).
 
-Typically if you're planning an installation inside a Kubernetes cluster, you can connect to the local cluster API endpoint at: `https://kubernetes.default`.
-
-Likewise, if you're planning an installation outside a Kubernetes cluster you would need either the URL to the Kubernetes API or a proxied access as follows. 
-
-```
-$ kubectl proxy
-```
-
-This will open a proxied access to Kubernetes API at `http://127.0.0.1:8001`.
-
-If you use a direct access to the Kubernetes API, you may have to set the required credentials through specific environment variables (see [Configuration Variables](#configuration-variables)).
-
+> When deployed outside the cluster without a proxy access, it'll be likely required to provide credentials to authenticate against the Kubernetes API. The credentials can be a Bearer token, a Basic auth token, or even X509 client certifcate credentials. See [Configuration Variables](#configuration-variables) for more details.
 
 ## Configuration Variables
 These configuration variables shall be set as environment variables before the startup of the service. 
