@@ -7,7 +7,6 @@
 
 ---
 
-# Overview
 `kube-opex-analytics` (literally *Kubernetes Opex Analytics*) is a Kubernetes usage analytics tool to help organizations track the resources being consumed by their Kubernetes clusters over time (hourly, daily, monthly). Doing so, `kube-opex-analytics` aims to prevent overpaying by enabling each organization to understand how their Kubernetes resources are consumed over time, and hence be able to take appropriated cost optimization decisions.
 
 Key features:
@@ -20,6 +19,6 @@ Key features:
  * **Insightful and extensible visualization.** `kube-opex-analytics` enables built-in analytics dashboards, as well as a native Prometheus exporter that exposes its analytics metrics for third-party visualization tools like Grafana.
 
 
-![kube-opex-analytics-overview](screenshots/kube-opex-analytics-demo.gif)
+![kube-opex-analytics-overview](https://github.com/rchakode/kube-opex-analytics/blob/master/screenshots/kube-opex-analytics-demo.gif)
 
 Checkout the [documentation](https://github.com/rchakode/kube-opex-analytics#readme) to getting started. 
